@@ -28,6 +28,7 @@ public class SneakerController {
     @GetMapping("/{id}")
     public Sneaker getById(@PathVariable int id){
         Sneaker sneaker = sneakerService.getById(id);
+
         if(id <= 0){
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Sneaker ids are positive values starting at 1");
         }
